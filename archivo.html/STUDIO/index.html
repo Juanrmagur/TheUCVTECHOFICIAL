@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE UCV TECH - STUDIOS</title>
+    <!-- Importación de Fuentes desde Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Sansita:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Estilos alineados con el Design System de la Plataforma */
+        body {
+            background-color: #0D1117; /* Gris Oscuro/Negro - Enfoque de Set */
+            color: #C9D1D9; /* Color Neutro corregido para Texto Principal */
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6; /* Optimización de legibilidad */
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* Tipografías de Identidad Universitaria */
+        h1, h2, h3 {
+            font-family: 'Sansita', serif;
+            color: #FFFFFF;
+            font-weight: 700;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            text-align: center;
+            border-bottom: 3px solid #FF007F; /* Rosa Neón - CTA/AI */
+            padding-bottom: 15px;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            color: #0056FF; /* Azul Eléctrico - Elementos Activos y Progreso */
+            margin-top: 40px;
+            border-left: 5px solid #FF007F;
+            padding-left: 15px;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            color: #EFFEFF;
+            margin-top: 25px;
+        }
+
+        p {
+            font-size: 16px;
+            font-weight: 400;
+            margin-bottom: 20px;
+        }
+
+        /* Listas Estilizadas */
+        ul, ol {
+            padding-left: 25px;
+            margin-bottom: 25px;
+        }
+
+        li {
+            margin-bottom: 15px;
+            font-size: 15px;
+        }
+
+        strong {
+            color: #FFFFFF;
+        }
+
+        /* Contenedores de Alerta / Destacados Pop-Punk */
+        .intro-box {
+            background-color: #161B22;
+            border: 1px solid #0056FF;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .highlight-text {
+            color: #FF007F;
+            font-weight: bold;
+        }
+
+        /* Grid para las Tarjetas de los Tipos de Pitch */
+        .pitch-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .pitch-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Estilo de las Tarjetas (Cards) */
+        .pitch-card {
+            background-color: #161B22;
+            border: 1px solid #21262D;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+
+        .card-image-container {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            background-color: #000000;
+        }
+
+        .card-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.85;
+        }
+
+        .card-content {
+            padding: 25px;
+        }
+
+        .badge {
+            background-color: #21262D;
+            color: #FF007F;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 15px;
+            border: 1px solid #FF007F;
+        }
+
+        .formula-box {
+            background-color: #0D1117;
+            border-left: 3px solid #FFD60A;
+            padding: 12px;
+            font-size: 14px;
+            border-radius: 0 6px 6px 0;
+            margin-top: 15px;
+        }
+
+        /* Contenedor Responsivo para el Reproductor de YouTube */
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* Relación de aspecto 16:9 */
+            height: 0;
+            overflow: hidden;
+            max-width: 100%;
+            background-color: #000000;
+            border: 2px solid #0056FF; /* Borde Azul Eléctrico */
+            border-radius: 8px;
+            margin: 25px 0;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-link {
+            color: #FF007F; /* Rosa Neón */
+            font-weight: 600;
+            text-decoration: none;
+            border-bottom: 1px dashed #FF007F;
+            transition: color 0.3s ease;
+        }
+
+        .video-link:hover {
+            color: #FFFFFF;
+            border-bottom: 1px dashed #FFFFFF;
+        }
+
+        .btn-cta {
+            display: inline-block;
+            background-color: #FF007F;
+            color: #FFFFFF;
+            padding: 12px 30px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: background 0.3s ease;
+            margin-top: 15px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-cta:hover {
+            background-color: #0056FF;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 40px;
+            border-top: 1px solid #21262D;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- Bloque de Introducción -->
+        <div class="intro-box">
+            <h1>🎬 STUDIOS AUDIOVISUAL</h1>
+            <p>¡Bienvenido al módulo de Studios audiovisual <span class="highlight-text">THE UCV TECH</span>! Aquí aprenderás las diversas estrategias para tocar puertas en el mercado laboral.</p> 
+        </div>
+
+        <!-- Sección 1 -->
+        <h2>1. ¿Qué son los pitch?</h2>
+        <p>Un pitch es una presentación breve y estratégica en la que se expone una idea, proyecto audiovisual o negocio con el objetivo de convencer a un público específico—ya sean inversionistas, productores, marcas o jurados—para que financien, compren o se sumen al proyecto. Su meta principal no es vender todo el proyecto de golpe, sino despertar el interés suficiente para conseguir una segunda reunión o una negociación formal.</p>
+        
+        <h1>⚡ Tipos de Pitch en la Industria</h1>
+
+        <div class="pitch-grid">
+
+            <!-- 1. Elevator Pitch -->
+            <div class="pitch-card">
+                <div class="card-image-container">
+                    <img src="https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?auto=format&fit=crop&q=80&w=800" alt="Elevator Pitch">
+                </div>
+                <div class="card-content">
+                    <h2>⏱️ Elevator Pitch</h2>
+                    <span class="badge">Duración: 30 seg a 2 min</span>
+                    <p>Es una presentación estratégica ultracorta. Su nombre simula lo que tardaría un viaje en ascensor. Va directo al grano: Expone un planteamiento del problema en 30 segundos, la solución que ofreces y qué necesitas exactamente del oyente mediante un discurso de alto impacto emocional y técnico.</p>
+                    
+                    <div class="video-container">
+                        <iframe 
+                            src="https://www.youtube.com/embed/2b3xG_YjgvI" 
+                            title="THE UCV TECH - STUDIOS" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+
+                    <p style="text-align: center; margin-top: 15px; font-size: 14px; color: #C9D1D9;">
+                        Contenido complementario de Pitch 
+                        <a href="https://www.youtube.com/watch?v=554Fwv7jQMI" target="_blank" class="video-link">
+                            👉 Haz clic aquí para abrirlo directamente en YouTube
+                        </a>
+                    </p>
+                </div>
+            </div>
+
+            <!-- 2. Pitch Deck -->
+            <div class="pitch-card">
+                <div class="card-image-container">
+                    <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&q=80&w=800" alt="Pitch Deck">
+                </div>
+                <div class="card-content">
+                    <h2>📊 Pitch Deck</h2>
+                    <span class="badge">Duración: 5 a 12 min</span>
+                    <p>Presentación formal de negocios apoyada estrictamente por material visual (diapositivas). Se utiliza ante inversionistas o productoras para desglosar la viabilidad del proyecto, el modelo de negocio, el análisis de mercado, el presupuesto requerido y la estructura del crew.</p>
+                </div>
+            </div>
+
+            <!-- 3. Pitch Creativo / Audiovisual -->
+            <div class="pitch-card">
+                <div class="card-image-container">
+                    <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&q=80&w=800" alt="Pitch Creativo">
+                </div>
+                <div class="card-content">
+                    <h2>🎬 Pitch Audiovisual</h2>
+                    <span class="badge">Enfoque: Industria de Medios</span>
+                    <p>Específico para defender proyectos cinematográficos, televisivos o publicitarios ante canales o plataformas de streaming. Su núcleo es enganchar mediante la propuesta narrativa, la sinopsis, el arco de personajes, el target y el concepto estético de la obra.</p>
+
+                    <div class="rodaje-internal-image" style="width: 100%; height: 180px; overflow: hidden; border-radius: 8px; border: 1px solid #21262D; margin: 15px 0; background-color: #000000;">
+                        <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&q=80&w=800" alt="Set de producción y filmación" style="width: 100%; height: 100%; object-fit: cover; opacity: 0.85;">
+                    </div>
+
+                    <p style="text-align: center; margin-top: 15px; font-size: 14px; color: #C9D1D9;">
+                        Contenido complementario de Pitch Audiovisual
+                        <a href="https://www.youtube.com/watch?v=QudPeTOC" target="_blank" class="video-link">
+                            👉 Haz clic aquí para abrirlo directamente en YouTube
+                        </a>
+                    </p>
+                </div>
+            </div>
+
+            <!-- 4. Tweet Pitch -->
+            <div class="pitch-card">
+                <div class="card-image-container">
+                    <img src="https://images.unsplash.com/photo-1611605698335-8b15d27e03f3?auto=format&fit=crop&q=80&w=800" alt="Tweet Pitch">
+                </div>
+                <div class="card-content">
+                    <h2>🐦 Tweet Pitch</h2>
+                    <span class="badge">Formato: Frase Única</span>
+                    <p>Consiste en resumir la esencia absoluta de tu proyecto en una sola frase contundente (menos de 280 caracteres). Es ideal para ganchos rápidos en redes, networking casual o introducciones de portafolios digitales.</p>
+                    <div class="formula-box">
+                        <strong>💡 Fórmula Hook:</strong> Es un avance del proyecto sin saber tanto detalle pero ambientada para vender o pedir financiamiento.
+                    </div>
+                </div>
+            </div>
+
+        </div> <!-- Fin de pitch-grid -->
+
+        <p style="text-align: center; margin-top: 30px;">
+            Ejemplo de avance de la película venezolana "EL MANZANO AZUL" 
+            <a href="https://www.youtube.com/watch?v=nMOROytr1kc" target="_blank" class="video-link">👉 Haz clic aquí para abrirlo directamente en YouTube</a>.
+        </p>
+
+        <div class="rodaje-image-container" style="max-width: 100%; height: 350px; overflow: hidden; border-radius: 12px; border: 2px solid #21262D; margin: 25px 0; background-color: #000000; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);">
+            <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&q=80&w=1200" alt="Set de rodaje cinematográfico profesional" style="width: 100%; height: 100%; object-fit: cover; opacity: 0.85;">
+        </div>
+
+        <!-- Sección: Portafolio vs Currículum -->
+        <div class="pitch-card" style="background-color: #161B22; border: 1px solid #0056FF; border-radius: 12px; margin-top: 40px; overflow: hidden;">
+            <div class="card-content" style="padding: 35px;">
+                <h2 style="font-family: 'Sansita', serif; color: #FFFFFF; font-size: 2rem; border-bottom: 2px solid #FF007F; padding-bottom: 10px; margin-bottom: 20px; border-left: none; padding-left: 0;">
+                    💼 Portafolio de Autor vs. Currículum Audiovisual
+                </h2>
+                
+                <p style="font-size: 16px; color: #C9D1D9; margin-bottom: 25px;">
+                    En las industrias creativas y de comunicación, la forma en que te presentas define tu nivel de profesionalismo. Aunque ambos documentos son herramientas esenciales para integrarse al mercado laboral, cumplen roles totalmente distintos dentro de tu estrategia de marca personal o <strong>Branding de Autor</strong>.
+                </p>
+
+                <table style="width: 100%; border-collapse: collapse; margin: 25px 0; background-color: #0D1117; border-radius: 8px; overflow: hidden; border: 1px solid #21262D;">
+                    <thead>
+                        <tr style="background-color: #0056FF;">
+                            <th style="padding: 15px; color: #FFFFFF; font-family: 'Sansita', serif; text-align: left;">Criterio</th>
+                            <th style="padding: 15px; color: #FFFFFF; font-family: 'Sansita', serif; text-align: left;">Currículum Vitae (CV)</th>
+                            <th style="padding: 15px; color: #FFFFFF; font-family: 'Sansita', serif; text-align: left;">Portafolio Profesional</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="border-bottom: 1px solid #21262D;">
+                            <td style="padding: 15px; font-weight: bold; color: #FF007F;">¿Qué es?</td>
+                            <td style="padding: 15px; color: #C9D1D9;">Documento formal, escrito y estructurado en orden cronológico inverso.</td>
+                            <td style="padding: 15px; color: #C9D1D9;">Muestra visual, interactiva y selectiva de tus mejores piezas de trabajo.</td>
+                        </tr>
+                        <tr style="background-color: #161B22; border-bottom: 1px solid #21262D;">
+                            <td style="padding: 15px; font-weight: bold; color: #FF007F;">Objetivo Principal</td>
+                            <td style="padding: 15px; color: #C9D1D9;">Demostrar tu trayectoria académica, experiencia laboral y habilidades duras.</td>
+                            <td style="padding: 15px; color: #C9D1D9;">Evidenciar tu estilo estético, capacidad técnica y calidad de ejecución real.</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 15px; font-weight: bold; color: #FF007F;">Enfoque en Set</td>
+                            <td style="padding: 15px; color: #C9D1D9;">Ideal para roles organizacionales, de gestión, producción ejecutiva o logística.</td>
+                            <td style="padding: 15px; color: #C9D1D9;">Indispensable para roles artísticos (Dirección de Fotografía, Edición, Post, Actuación).</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3 style="color: #FF007F; font-family: 'Sansita', serif; font-size: 1.4rem; margin-top: 35px; margin-bottom: 15px;">
+                    📹 Guía Técnica: Cómo crear un Reel de Impacto
+                </h3>
+                <p style="font-size: 15px; color: #C9D1D9; margin-bottom: 15px;">
+                    El portafolio audiovisual moderno se condensa en un <em>Showreel</em> o carrete de demostración. Mira este vídeo de los errores más comunes al estructurarlo y cómo optimizarlo para agencias internacionales:
+                </p>
+
+                <div class="video-container">
+                    <iframe 
+                        src="https://www.youtube.com/embed/zg6YwCxsXZ0" 
+                        title="Cómo hacer un Portafolio Audiovisual" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+
+                <p style="text-align: center; margin-top: 10px; font-size: 14px;">
+                    Tipos de portafolios para filmakers, cineastas o casas productoras
+                    <a href="https://www.youtube.com/watch?v=ALyDrVcjOS8" target="_blank" class="video-link">👉 Haz clic aquí para verlo en una nueva pestaña</a>.
+                </p>
+
+                <div style="background-color: #0D1117; border-left: 4px solid #FFD60A; padding: 20px; border-radius: 0 8px 8px 0; margin-top: 30px;">
+                    <strong style="color: #FFFFFF; font-size: 15px;">⚡ Regla de Oro en THE UCV TECH:</strong>
+                    <p style="margin: 5px 0 0 0; font-size: 14px; color: #C9D1D9;">
+                        El currículum te consigue la entrevista de trabajo, pero el portafolio es el que verdaderamente te asegura el puesto en el set de rodaje o la casa productora. ¡Mantén ambos actualizados!
+                    </p>
+                </div>
+            </div>
+        </div>
+</body>
+
+</html>
